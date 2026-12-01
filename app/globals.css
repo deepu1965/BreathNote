@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Lock a page to one screen only when the viewport is large enough to hold it
+   (including at browser zoom, which shrinks the viewport in CSS pixels). */
+@custom-variant fit (@media (min-width: 64rem) and (min-height: 760px));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
