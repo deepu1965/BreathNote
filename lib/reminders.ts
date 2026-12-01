@@ -40,7 +40,7 @@ export function isValidTimezone(timezone: string) {
   }
 }
 
-async function checkReminders() {
+export async function checkReminders() {
   if (!mailConfigured()) return;
   const reminders = await prisma.reminder.findMany({
     where: { enabled: true },
